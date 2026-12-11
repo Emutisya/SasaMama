@@ -1,0 +1,14 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "max_length": 256,
+  "dimensions": 384,
+  "chunks": 988,
+  "sha256": {
+    "encoder.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+    "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+    "passages.json": "c5d4506ea7ab568e9a64efb2395da212b0632c9e14934fc27c94312f4b0e3324",
+    "vectors.npz": "68325a9e2d64ecd547d1f1bd7ae5fd3fb27e737146676848a69c8fbe05459b07"
+  },
+  "license": "Apache-2.0",
+  "source": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2"
+}

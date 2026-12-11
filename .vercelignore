@@ -1,0 +1,13 @@
+.env
+.env.*
+.venv
+.cache
+.git
+**/__pycache__
+**/*.pyc
+tests
+*.ipynb
+*.zip
+requirements-notebook.txt
+prepare_deployment.py
+README.txt

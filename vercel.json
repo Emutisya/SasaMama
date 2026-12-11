@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "framework": null,
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{.venv/**,.cache/**,tests/**,**/__pycache__/**,*.ipynb,*.zip,requirements-notebook.txt,prepare_deployment.py}"
+    }
+  },
+  "rewrites": [
+    {"source": "/api/:endpoint*", "destination": "/api/index.py?endpoint=:endpoint*"},
+    {"source": "/health", "destination": "/api/index.py?endpoint=health"}
+  ],
+  "headers": [
+    {"source": "/(.*)", "headers": [
+      {"key": "X-Content-Type-Options", "value": "nosniff"},
+      {"key": "Referrer-Policy", "value": "no-referrer"},
+      {"key": "Cache-Control", "value": "no-store"}
+    ]}
+  ]
+}
