@@ -128,25 +128,18 @@ class WebTests(unittest.TestCase):
             return json.load(response)
 
     def test_assets_and_private_files(self):
-        for path in ("/", "/theme.css", "/onboarding.js", "/assets/mama.png", "/assets/leaf.png"):
+        for path in ("/", "/theme.css", "/onboarding.js"):
             with self.client.open(self.base + path) as response:
                 self.assertEqual(response.status, 200)
-                self.assertTrue(response.read())
+                body = response.read()
+                self.assertTrue(body)
+                if path == "/":
+                    self.assertIn(b'id="chat-form"', body)
         self.assertTrue(list(self.cookies))
         with self.assertRaises(HTTPError) as error:
             self.client.open(self.base + "/.env")
         self.assertEqual(error.exception.code, 404)
         error.exception.close()
-
-    def test_existing_streamlit_launch_embeds_custom_chat(self):
-        from engine import ROOT
-        from streamlit.testing.v1 import AppTest
-
-        app = AppTest.from_file(str(ROOT / "demo.py")).run(timeout=20)
-        self.assertFalse(app.exception)
-        self.assertEqual(len(app.get("iframe")), 1)
-        with self.client.open(app.get("iframe")[0].proto.src) as response:
-            self.assertIn(b'id="chat-form"', response.read())
 
     def test_emergency_feedback_and_explicitly_simulated_callback(self):
         with patch("web_server.build_retriever", side_effect=AssertionError("Urgency must bypass retrieval")):

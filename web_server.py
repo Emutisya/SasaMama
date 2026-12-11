@@ -7,6 +7,7 @@ import threading
 import time
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from urllib.parse import urlsplit
 
 from engine import ROOT, build_retriever
@@ -86,11 +87,9 @@ def create_handler():
                 return self.send(403, {"error": "This demo is available on localhost only."})
             path = urlsplit(self.path).path
             allowed = {
-                "/": ("demo.html", "text/html; charset=utf-8"),
-                "/theme.css": ("theme.css", "text/css; charset=utf-8"),
-                "/onboarding.js": ("onboarding.js", "text/javascript; charset=utf-8"),
-                "/assets/mama.png": (r"assets\mama.png", "image/png"),
-                "/assets/leaf.png": (r"assets\leaf.png", "image/png"),
+                "/": (Path("public") / "index.html", "text/html; charset=utf-8"),
+                "/theme.css": (Path("public") / "theme.css", "text/css; charset=utf-8"),
+                "/onboarding.js": (Path("public") / "onboarding.js", "text/javascript; charset=utf-8"),
             }
             if path == "/health":
                 return self.send(200, {"status": "ok", "guidance": readiness["state"]})

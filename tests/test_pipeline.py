@@ -188,13 +188,12 @@ class PipelineTests(unittest.TestCase):
             call_model("A synthetic question", [])
 
     def test_provider_timeout_surfaces_without_generated_answer(self):
-        import httpx
         from openai import APITimeoutError
 
         with patch("engine.api_ready", return_value=True), patch("openai.OpenAI") as factory:
             client = factory.return_value.__enter__.return_value
             client.responses.create.side_effect = APITimeoutError(
-                request=httpx.Request("POST", "https://api.openai.com/v1/responses")
+                request=Mock(headers={})
             )
             with self.assertRaisesRegex(ServiceError, "could not be reached"):
                 call_model("Synthetic ANC question", [])

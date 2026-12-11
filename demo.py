@@ -270,32 +270,8 @@ def evaluate(get_retriever=build_retriever):
 
 
 def main():
-    try:
-        from streamlit.runtime.scriptrunner import get_script_run_ctx
-    except ImportError:
-        from web_server import serve
-        serve()
-        return
-
-    if get_script_run_ctx(suppress_warning=True) is not None:
-        import threading
-        import streamlit as st
-        from web_server import create_server
-
-        st.set_page_config(page_title="SasaMama", page_icon="S", layout="wide")
-        st.html("<style>header[data-testid='stHeader']{display:none}.block-container{padding:0!important;max-width:none!important}</style>")
-
-        @st.cache_resource
-        def web_app():
-            server = create_server(0)
-            threading.Thread(target=server.serve_forever, daemon=True).start()
-            return server
-
-        server = web_app()
-        st.iframe(f"http://127.0.0.1:{server.server_address[1]}", height=1300)
-    else:
-        from web_server import serve
-        serve()
+    from web_server import serve
+    serve()
 
 
 if __name__ == "__main__":

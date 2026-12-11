@@ -10,5 +10,6 @@ tests
 *.zip
 requirements-notebook.txt
 prepare_deployment.py
-README.txt
-assessment
+README.md
+ingest_sources.py
+ingest_facilities.py
