@@ -15,7 +15,10 @@ assessment\reflection_memo.pdf is the two-page reflection and before/after figur
 assessment\evaluation_results contains raw cases, metrics and the PNG chart.
 assessment\data\evaluation_baseline preserves the original code, frozen cases,
 rubric, hashes and public-source vectors for reproducing the improvement cycle.
-The root demo.ipynb opens the same assessment implementation when executed.
+The root demo.ipynb is the standalone submission: it bundles the full app,
+knowledge base and reproducible evaluation, without external project folders.
+SasaMama_Submission.zip contains only that notebook; no reflection memo or key
+is included in the submission. The assessment folder is the development archive.
 The assessment folder is excluded from Vercel uploads and function bundles.
 
 REPRODUCE THE ASSESSMENT
