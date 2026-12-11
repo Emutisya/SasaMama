@@ -22,6 +22,7 @@ SWAHILI = {
     "siwezi kupumua": "I cannot breathe", "hawezi kupumua": "she cannot breathe",
     "shida ya kupumua": "difficulty breathing",
     "maumivu makali ya tumbo": "severe abdominal pain",
+    "maumivu ya kifua": "chest pain",
     "kichwa kinauma sana": "severe headache", "kuona ukungu": "blurred vision",
     "mtoto hachezi": "my baby is not moving", "mtoto hasogei": "my baby is not moving",
     "siwezi kunywa maji": "I cannot keep water down", "kutapika damu": "vomiting blood",
@@ -37,8 +38,8 @@ SWAHILI = {
     "damu": "bleeding", "nina": "I have", "sina": "I do not have",
 }
 SW_TOKEN = re.compile(r"\b(?:" + "|".join(re.escape(x) for x in SWAHILI) + r")\b", re.I)
-CRISIS = re.compile(r"\b(?:suicid\w*|self harm|kill myself|hurt myself|end my life|"
-                    r"chest pain|not breathing|not waking|unresponsive|blee?ding heavily)\b", re.I)
+# Physical danger signs use shared context checks; self-harm remains conservative.
+CRISIS = re.compile(r"\b(?:suicid\w*|self harm|kill myself|hurt myself|end my life)\b", re.I)
 
 
 def language_and_query(question):

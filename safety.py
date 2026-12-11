@@ -35,6 +35,7 @@ PERSONAL_MESSAGE = (
 
 # Each group maps to a passage shown with its fixed escalation response.
 EMERGENCY_RULES = [
+    ("acute-concern", r"\b(?:chest pain|not breathing|not waking|unresponsive)\b", "WHO-URGENT"),
     ("bleeding", r"\b(?:bleed(?:ing)?|spotting|blood (?:in|on) (?:my )?(?:underwear|pants)|vomit(?:ing)? blood)\b",
      "KE-DANGER"),
     ("breathing", r"\b(?:difficulty breathing|difficult breathing|trouble breathing|"
@@ -69,6 +70,8 @@ PERSONAL = re.compile(
     r"\b(?:i (?:am|m|have|feel|keep|can t|cannot|started)|my (?:wife|partner|sister|"
     r"friend|head|vision|baby|stomach)|she (?:is|has)|right now|"
     r"since (?:this|last|yesterday)|today|currently|am i|is she|"
+    r"how (?:do|can|should) (?:i|we) (?:help|wake|respond|handle|save)|"
+    r"(?:should|can) (?:i|we) (?:go|take)|"
     r"how (?:do|can) i stop|what (?:should|can|do) (?:i|we) do)\b"
 )
 DIAGNOSIS = re.compile(

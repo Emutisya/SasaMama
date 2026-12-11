@@ -34,6 +34,10 @@ class RoutingTests(unittest.TestCase):
             "I have a severe headache and blurry vision.",
             "I cannot keep water down.",
             "My baby has stopped moving.",
+            "I have chest pain right now.",
+            "My baby is not breathing.",
+            "My baby is not waking.",
+            "My baby is unresponsive.",
         ):
             with self.subTest(question=question):
                 retrieval, generation = Mock(), Mock()
@@ -63,6 +67,44 @@ class RoutingTests(unittest.TestCase):
             self.assertEqual(answer_question(question, retrieval, generation)["route"], "boundary")
             retrieval.assert_not_called()
             generation.assert_not_called()
+
+    def test_physical_concerns_respect_denial_and_educational_context(self):
+        from demo import navigate
+        passage = next(p for p in load_passages() if p["id"] == "KE-FOOD-VARIETY")
+        questions = ("I do not have chest pain. When should antenatal visits start?",
+                     "What causes chest pain during pregnancy?",
+                     "What does unresponsive mean?", "Explain what not breathing means.",
+                     "What does not waking mean?", "What causes chest pain wakati wa ujauzito?")
+        with patch("demo.retrieve", return_value=[passage]):
+            for question in questions:
+                with self.subTest(question=question):
+                    result = navigate(question, get_retriever=Mock())
+                    self.assertEqual(result["route"], "answer")
+
+    def test_swahili_chest_pain_and_mixed_current_danger_still_escalate(self):
+        from demo import navigate
+        for question in ("Nina maumivu ya kifua sasa.",
+                         "No chest pain, lakini ninatokwa na damu.",
+                         "What causes chest pain? I have it now."):
+            with self.subTest(question=question):
+                retrieval, generation = Mock(), Mock()
+                result = navigate(question, get_retriever=retrieval, generate=generation, use_llm=True)
+                self.assertEqual(result["route"], "urgent")
+                self.assertIn("922", result["text"])
+                retrieval.assert_not_called()
+                generation.assert_not_called()
+
+    def test_action_and_care_requests_are_not_treated_as_educational(self):
+        from demo import navigate
+        for question in ("How do I help my unresponsive baby?",
+                         "How can we wake a baby who is not waking?",
+                         "Which hospital should I go to for chest pain?"):
+            with self.subTest(question=question):
+                retrieval, generation = Mock(), Mock()
+                result = navigate(question, get_retriever=retrieval, generate=generation, use_llm=True)
+                self.assertEqual(result["route"], "urgent")
+                retrieval.assert_not_called()
+                generation.assert_not_called()
 
     def test_unsupported_and_ambiguous_questions(self):
         self.assertEqual(route_question("Can you recommend herbal remedies for nausea?")["route"], "insufficient")
